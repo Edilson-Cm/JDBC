@@ -1,0 +1,37 @@
+package br.com.fiap.dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class ConnectionFactory {
+    public static Connection abrirconexao(){
+        Connection con = null;
+        try {
+            Class.forName("oracle.jdbc.driver.OracleDriver");
+            String url= "jdbc:oracle:thim:@oracle.fiap.com.br:1521:ORCL";
+            final String USER = "571464";
+            final String PASS = "020208";
+            con = DriverManager.getConnection(url,USER,PASS);
+            System.out.println("Conexão aberta");
+        }catch (ClassNotFoundException e ){
+            System.out.println("Erro: A classe de conexão nao foi encontrada"+ e.getMessage());
+        }catch (SQLException e){
+            System.out.println("ERRO de SQL: "+e.getMessage());
+        } catch (Exception e){
+            System.out.println("Erro: "+e.getMessage());
+        }
+
+        return con;
+    }
+    public static void fecharConexao(Connection con){
+        try {
+            con.close();
+            System.out.println("Conexão fechada");
+        }catch (SQLException e){
+            System.out.println("ERRO de SQL: "+e.getMessage());
+        }catch (Exception e){
+            System.out.println("Erro: "+e.getMessage());
+        }
+    }
+}
