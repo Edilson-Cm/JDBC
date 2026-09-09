@@ -9,8 +9,8 @@ public class ConnectionFactory {
         Connection con = null;
         try {
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            String url= "jdbc:oracle:thim:@oracle.fiap.com.br:1521:ORCL";
-            final String USER = "571464";
+            String url= "jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL";
+            final String USER = "rm571464";
             final String PASS = "020208";
             con = DriverManager.getConnection(url,USER,PASS);
             System.out.println("Conexão aberta");
@@ -33,5 +33,7 @@ public class ConnectionFactory {
         }catch (Exception e){
             System.out.println("Erro: "+e.getMessage());
         }
+
     }
+
 }

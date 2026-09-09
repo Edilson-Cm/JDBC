@@ -11,9 +11,9 @@ public class TestaCreate {
         Connection con = ConnectionFactory.abrirconexao();
 
         Carro carro = new Carro();
-        carro.setPlaca("JKK1900");
-        carro.setCor("Cinza");
-        carro.setDescricao("Nissan kicks");
+        carro.setPlaca("JEE1900");
+        carro.setCor("Azul");
+        carro.setDescricao("Volvo");
 
         CarroDAO carroDAO = new CarroDAO(con);
         System.out.println(carroDAO.inserir(carro));
